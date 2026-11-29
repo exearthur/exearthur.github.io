@@ -22,5 +22,15 @@ export default function EtchedLayer({ progress, compact }: HeroBackdropLayerProp
     }),
     [progress, compact],
   );
-  return <EtchedAccretion height="100%" preset="glacier" params={params} renderScale={0.9} />;
+  // Reactivity 2.4: the disk leans and shifts well over twice as far with the
+  // pointer, and holding it down swells, flares and spins it much harder.
+  return (
+    <EtchedAccretion
+      height="100%"
+      preset="glacier"
+      params={params}
+      reactivity={2.4}
+      renderScale={0.9}
+    />
+  );
 }

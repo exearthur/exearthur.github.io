@@ -11,6 +11,7 @@
  * - Pointer drift and hold-to-feed listen on the nearest ancestor that takes
  *   pointer input (the hero), since the hero's content covers the layer and
  *   the layer's wrapper lets the pointer through.
+ * - A `reactivity` prop scales how strongly it answers the pointer.
  */
 
 import * as React from "react"
@@ -102,6 +103,12 @@ export type EtchedAccretionProps = {
   params?: Partial<AccretionParams>
   /** Pointer parallax and hold-to-feed. */
   interactive?: boolean
+  /**
+   * Site change: how strongly it answers the pointer. 1 is the published
+   * feel; higher tilts and shifts the disk further with the pointer, and
+   * makes hold-to-feed swell, flare and spin harder.
+   */
+  reactivity?: number
   /**
    * Drawing-buffer scale on top of devicePixelRatio (capped at 1.5). The piece
    * lowers it by itself if frames run long; set it to trade sharpness for cost.
@@ -255,6 +262,7 @@ uniform float uTime;
 uniform float uClock;
 uniform float uFeed;
 uniform vec2 uParallax;
+uniform float uReact;
 
 uniform vec3 uDisk;
 uniform vec3 uStreak;
@@ -373,17 +381,17 @@ void main() {
   float t = uTime;
 
   vec2 c = vec2((uCenter.x - 0.5) * aspect, 0.5 - uCenter.y);
-  vec2 p = uv - c - uParallax * 0.012;
+  vec2 p = uv - c - uParallax * 0.012 * uReact;
 
   // Disk frame: undo the clockwise roll, then open the plane back out.
-  float ang = radians(uAngle) + uParallax.x * 0.03;
+  float ang = radians(uAngle) + uParallax.x * 0.03 * uReact;
   float ca = cos(ang), sa = sin(ang);
   vec2 pr = vec2(ca * p.x - sa * p.y, sa * p.x + ca * p.y);
-  float incl = clamp(uIncl + uParallax.y * 0.035, 0.06, 0.98);
+  float incl = clamp(uIncl + uParallax.y * 0.035 * uReact, 0.06, 0.98);
   vec2 q = vec2(pr.x, pr.y / incl);
   float r = length(q);
 
-  float Rh = uHole * (1.0 + 0.06 * uFeed);
+  float Rh = uHole * (1.0 + 0.06 * uFeed * uReact);
   float d = length(p);
   vec2 dir = p / max(d, 1e-5);
 
@@ -457,7 +465,7 @@ void main() {
     vec3 disk = lineCol * s * bright * dop;
     // Faint gas between the lines: crimson, cooling to navy at the inner edge.
     disk += (uDisk * 0.035 * (0.3 + red) + vec3(0.02, 0.03, 0.08) * hot) * edge * dop;
-    disk *= 1.0 + 0.6 * uFeed;
+    disk *= 1.0 + 0.6 * uFeed * uReact;
 
     // The far half of the disk passes behind the horizon.
     float far = smoothstep(-0.25 * px, 1.5 * px, pr.y);
@@ -466,7 +474,7 @@ void main() {
 
   // ---- photon crown, ring and flare ---------------------------------------
   float outside = 1.0 - inside;
-  float fl = uFlare * (1.0 + 1.3 * uFeed);
+  float fl = uFlare * (1.0 + 1.3 * uFeed * uReact);
   float up = dot(dir, normalize(vec2(sa * 0.6, 1.0)));
   float ring = exp(-pow((d - Rh * 1.02) / (Rh * 0.035), 2.0)) * (0.55 + 0.9 * smoothstep(-0.4, 1.0, up));
   float crown = exp(-pow((d - Rh * 1.14) / (Rh * 0.09), 2.0)) * smoothstep(-0.05, 0.7, dir.y * ca - dir.x * sa);
@@ -531,7 +539,7 @@ const FLOAT_UNIFORMS = [
   ["uVignette", "vignette"],
   ["uExposure", "exposure"],
 ] as const
-const FRAME_UNIFORMS = ["uRes", "uTime", "uClock", "uFeed", "uParallax", "uCenter"] as const
+const FRAME_UNIFORMS = ["uRes", "uTime", "uClock", "uFeed", "uParallax", "uCenter", "uReact"] as const
 
 const INTERACTIVE = "a,button,input,textarea,select,label,summary,[role=button],[contenteditable]"
 
@@ -540,9 +548,12 @@ export default function EtchedAccretion({
   preset = "crimson",
   params,
   interactive = true,
+  reactivity = 1,
   renderScale = 1,
   className = "",
 }: EtchedAccretionProps) {
+  const reactRef = React.useRef(reactivity)
+  reactRef.current = Math.max(0, reactivity)
   const rootRef = React.useRef<HTMLDivElement>(null)
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
   const [failed, setFailed] = React.useState(false)
@@ -678,6 +689,7 @@ export default function EtchedAccretion({
       gl.uniform1f(U.uClock, clock)
       gl.uniform1f(U.uFeed, feed)
       gl.uniform2f(U.uParallax, par[0], par[1])
+      gl.uniform1f(U.uReact, reactRef.current)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
     }
     repaintRef.current = () => {
@@ -749,9 +761,11 @@ export default function EtchedAccretion({
       last = now
       const p = paramsRef.current
 
-      feed = approach(feed, feeding ? 1 : 0, dt, feeding ? 1.6 : 0.9)
+      // Site change: reactivity also quickens the feed and its spin-up.
+      const react = reactRef.current
+      feed = approach(feed, feeding ? 1 : 0, dt, (feeding ? 1.6 : 0.9) * Math.max(1, react * 0.75))
       clock += dt
-      time += dt * p.speed * (1 + 2.6 * feed)
+      time += dt * p.speed * (1 + 2.6 * feed * react)
 
       const idle = clock - lastPointer > 4
       const goal = target && !idle ? target : idleDrift(clock)
