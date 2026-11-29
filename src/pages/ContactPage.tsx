@@ -102,7 +102,7 @@ export function ContactPage() {
 function ContactForm() {
   const { endpoint, subject } = features.contactForm;
   return (
-    <Reveal as="form" className="form card" method="POST" action={endpoint}>
+    <Reveal as="form" className="form card" method="POST" action={endpoint} data-spotlight>
       <input type="hidden" name="_subject" value={subject} />
       <input type="text" name="_honey" hidden tabIndex={-1} autoComplete="off" />
 
