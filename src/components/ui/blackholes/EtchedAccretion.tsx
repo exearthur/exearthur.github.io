@@ -8,8 +8,9 @@
  * - It is a decorative layer behind the hero, so the root is an aria-hidden
  *   <div> rather than a labelled <section>, and the `children` overlay slot
  *   is gone (the hero lays its content out itself).
- * - Pointer drift and hold-to-feed listen on the element it sits in (the
- *   hero), since the hero's content covers the layer itself.
+ * - Pointer drift and hold-to-feed listen on the nearest ancestor that takes
+ *   pointer input (the hero), since the hero's content covers the layer and
+ *   the layer's wrapper lets the pointer through.
  */
 
 import * as React from "react"
@@ -573,8 +574,15 @@ export default function EtchedAccretion({
     const canvas = canvasRef.current
     const root = rootRef.current
     if (!canvas || !root) return
-    // Site change: listen on the element the layer sits in (see the header).
-    const surface = root.parentElement ?? root
+    // Site change: listen on the nearest ancestor that takes pointer input
+    // (the hero), since the layer and its wrapper let the pointer through.
+    let surface: HTMLElement = root
+    for (let el = root.parentElement; el; el = el.parentElement) {
+      if (getComputedStyle(el).pointerEvents !== "none") {
+        surface = el
+        break
+      }
+    }
 
     const gl = canvas.getContext("webgl2", {
       antialias: false,
