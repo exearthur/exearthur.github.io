@@ -2,9 +2,11 @@ import { Icon, type IconName } from '../components/Icon';
 import { Layout } from '../components/Layout';
 import { Reveal } from '../components/Reveal';
 import { HelloScript } from '../components/ui/HelloScript';
+import { HeroBackdrop } from '../components/ui/HeroBackdrop';
 import { features, site } from '../config/site';
 import { contactCopy } from '../data/profile';
-import { external } from '../lib/cx';
+import { useUnderNav } from '../hooks/useUnderNav';
+import { cx, external } from '../lib/cx';
 
 interface ContactMethod {
   icon: IconName;
@@ -34,10 +36,20 @@ const methods: ContactMethod[] = [
   },
 ];
 
+const backdrop = features.contactBackdrop;
+
 export function ContactPage() {
+  // While the nav pill is over the dark header it switches to its dark style.
+  const [heroRef, heroUnderNav] = useUnderNav<HTMLElement>();
+  const dark = backdrop !== 'none';
+
   return (
-    <Layout page="contact" showAvatar>
-      <header className="hero hero-compact">
+    <Layout page="contact" showAvatar navOnDark={dark && heroUnderNav}>
+      <header
+        className={cx('hero hero-compact', dark && 'hero-dark hero-contact')}
+        ref={heroRef}
+      >
+        {backdrop !== 'none' && <HeroBackdrop style={backdrop} placement="contact" />}
         <div className="container">
           {features.helloScript ? (
             <h1 className="hero-title hero-hello">

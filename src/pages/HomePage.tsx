@@ -5,7 +5,7 @@ import { PageBackground } from '../components/ui/PageBackground';
 import type { SectionProps } from '../components/Section';
 import { enabledSections, NAV_HEIGHT, type SectionId } from '../config/site';
 import { useInView } from '../hooks/useInView';
-import { useMediaQuery } from '../hooks/useMediaQuery';
+import { useUnderNav } from '../hooks/useUnderNav';
 import { ContactCta } from '../sections/ContactCta';
 import { Education } from '../sections/Education';
 import { Experience } from '../sections/Experience';
@@ -31,13 +31,7 @@ export function HomePage() {
     initial: true,
   });
   // While the nav pill is over the dark hero it switches to its dark style.
-  // It sits at the top on wider screens and at the bottom on phones, so
-  // watch the strip of the viewport where it actually is.
-  const navAtBottom = useMediaQuery('(max-width: 734px)');
-  const [heroRef, heroUnderNav] = useInView<HTMLElement>({
-    rootMargin: navAtBottom ? '-92% 0px 0px 0px' : '0px 0px -92% 0px',
-    initial: true,
-  });
+  const [heroRef, heroUnderNav] = useUnderNav<HTMLElement>();
 
   return (
     <Layout page="home" showAvatar={!portraitInView} navOnDark={heroIsDark && heroUnderNav}>

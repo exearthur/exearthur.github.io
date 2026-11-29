@@ -114,6 +114,12 @@ export const features = {
    * (?hole=none still leaves the hero dark when this is set).
    */
   heroBackdrop: 'etched' as HeroBackdropStyle,
+  /**
+   * Black hole behind the contact page's "hello", which turns that header
+   * dark the same way: 'singularity', 'etched' or 'none'. Drag it to orbit
+   * the disk with a mouse or trackpad (touch keeps scrolling the page).
+   */
+  contactBackdrop: 'singularity' as HeroBackdropStyle,
   github: {
     /** Contribution graph. */
     graph: true,

@@ -1,13 +1,18 @@
 import { useMemo } from 'react';
+import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import type { HeroBackdropLayerProps } from '../HeroBackdrop';
 import SingularityHorizon, { type SingularityState } from './SingularityHorizon';
 
 /**
- * Singularity Horizon behind the hero. Scrolling the hero away dives the
+ * Singularity Horizon behind a dark header. Scrolling it away dives the
  * camera in toward the disk plane while the disk tightens and brightens.
- * Drag-to-orbit is off: on phones it would swallow the scroll.
+ * On the home hero drag-to-orbit is off (the copy covers most of it, and on
+ * phones it would swallow the scroll); behind the contact page's short
+ * header a mouse or trackpad can drag it round, while touch still scrolls.
  */
-export default function SingularityLayer({ progress, compact }: HeroBackdropLayerProps) {
+export default function SingularityLayer({ progress, compact, placement }: HeroBackdropLayerProps) {
+  const finePointer = useMediaQuery('(hover: hover) and (pointer: fine)');
+  const contact = placement === 'contact';
   const states = useMemo<SingularityState[]>(
     () => [
       {
@@ -16,11 +21,11 @@ export default function SingularityLayer({ progress, compact }: HeroBackdropLaye
         intensity: 0.8 + progress * 1.6,
         orbit: 1 + progress * 1.5,
         spin: 0.08,
-        camDistance: 85 - progress * 32,
-        camHeight: 25 - progress * 16,
+        camDistance: (contact ? 78 : 85) - progress * 32,
+        camHeight: (contact ? 30 : 25) - progress * 16,
       },
     ],
-    [progress],
+    [progress, contact],
   );
   return (
     <SingularityHorizon
@@ -28,8 +33,8 @@ export default function SingularityLayer({ progress, compact }: HeroBackdropLaye
       states={states}
       interval={0}
       particles={compact ? 3000 : 5000}
-      interactive={false}
-      className="singularity-horizon-hero"
+      interactive={contact && finePointer}
+      className={contact ? 'singularity-horizon-contact' : 'singularity-horizon-hero'}
     />
   );
 }

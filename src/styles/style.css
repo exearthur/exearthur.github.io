@@ -951,6 +951,60 @@ html.has-page-bg .section-alt {
   }
 }
 
+/* Contact header (features.contactBackdrop): taller than the light compact
+   hero so the disk has room, with the hole centred behind "hello" and a soft
+   pool of shade under the words instead of the home hero's side shade. */
+.hero.hero-contact {
+  padding: calc(120px + var(--nav-h)) 0 136px;
+}
+
+.hero-backdrop-contact::after {
+  background: radial-gradient(ellipse 44% 30% at 50% 62%, rgba(0, 0, 0, 0.7), transparent 100%);
+}
+
+.hero-contact .hero-lead {
+  color: #d2d2d7;
+}
+
+.hero-backdrop .singularity-horizon-contact {
+  position: absolute;
+  inset: -12% -10% 4%;
+  width: auto;
+  height: auto !important;
+}
+
+/* With a mouse or trackpad the disk can be dragged round (SingularityLayer):
+   let presses on empty parts of the header reach the canvas, and keep the
+   words themselves selectable. Touch never gets this, so it scrolls. */
+@media (hover: hover) and (pointer: fine) {
+  .hero-contact > .hero-backdrop,
+  .hero-contact > .hero-backdrop > * {
+    pointer-events: auto;
+  }
+
+  .hero-backdrop-contact::after,
+  .hero-contact > .container {
+    pointer-events: none;
+  }
+
+  /* Only the words themselves, not the full-width blocks around them. */
+  .hero-contact > .container > * {
+    width: fit-content;
+    margin-inline: auto;
+    pointer-events: auto;
+  }
+}
+
+@media (max-width: 734px) {
+  .hero.hero-contact {
+    padding: calc(88px + var(--nav-h)) 0 104px;
+  }
+
+  .hero-backdrop .singularity-horizon-contact {
+    inset: -10% -45% 0;
+  }
+}
+
 /* Nav pill over the dark hero: dark-scheme colours in both themes. */
 .nav-on-dark {
   --nav-bg: rgba(0, 0, 0, 0.55);
