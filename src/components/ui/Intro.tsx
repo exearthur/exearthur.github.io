@@ -31,6 +31,8 @@ export function Intro() {
   // through the lift, after the <html> flag has been removed.
   const [active, setActive] = useState(false);
 
+  const finish = useCallback(() => setPhase((p) => (p === 'play' ? 'exit' : p)), []);
+
   useEffect(() => {
     const root = document.documentElement;
     if (!features.intro || !root.classList.contains(INTRO_CLASS)) {
@@ -39,15 +41,21 @@ export function Intro() {
       return;
     }
     setActive(true);
-
-    const skip = () => setPhase('exit');
-    window.addEventListener('pointerdown', skip, { once: true });
-    window.addEventListener('keydown', skip, { once: true });
-    return () => {
-      window.removeEventListener('pointerdown', skip);
-      window.removeEventListener('keydown', skip);
-    };
   }, []);
+
+  // Click or any key skips it, but only while it is playing. The listeners
+  // must not outlive the intro: one left behind after it finished on its own
+  // revived the panel on the visitor's next click, already lifted, so it never
+  // finished again, and its invisible bottom edge sat over the nav for good.
+  useEffect(() => {
+    if (!active || phase !== 'play') return;
+    window.addEventListener('pointerdown', finish, { once: true });
+    window.addEventListener('keydown', finish, { once: true });
+    return () => {
+      window.removeEventListener('pointerdown', finish);
+      window.removeEventListener('keydown', finish);
+    };
+  }, [active, phase, finish]);
 
   // The page is released as the panel starts to lift, so the hero's own
   // entrance plays while it is being uncovered.
@@ -61,8 +69,6 @@ export function Intro() {
     }
   }, [phase]);
 
-  const finish = useCallback(() => setPhase((p) => (p === 'play' ? 'exit' : p)), []);
-
   if (phase === 'done') return null;
   const exiting = phase === 'exit';
 
@@ -70,6 +76,8 @@ export function Intro() {
     <motion.div
       className={active ? 'intro is-active' : 'intro'}
       aria-hidden="true"
+      // Once it starts to lift, clicks go straight through to the page.
+      style={exiting ? { pointerEvents: 'none' } : undefined}
       initial={false}
       animate={{ y: exiting ? '-100vh' : 0 }}
       transition={{ duration: 0.8, ease, delay: 0.15 }}
