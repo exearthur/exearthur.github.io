@@ -722,6 +722,102 @@ dd {
   letter-spacing: -0.012em;
 }
 
+/* Rotating kicker (RotatingText.tsx): sits on the kicker's line like plain
+   text, so the hero doesn't shift as the words change. */
+.hero-kicker-rotate {
+  display: inline-flex;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+/* Headline figures under the actions, counted up on arrival (CountUp.tsx).
+   Figure above its label; in the markup the label comes first (dt, dd). */
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 44px;
+  margin-top: 44px;
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+}
+
+.hero-stat dd {
+  font-size: clamp(30px, 3.6vw, 40px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.hero-stat dt {
+  font-size: 14px;
+  letter-spacing: -0.005em;
+  color: var(--text-2);
+}
+
+/* Phones: keep the three figures on one row. */
+@media (max-width: 600px) {
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 36px;
+  }
+
+  .hero-stat dd {
+    font-size: 26px;
+  }
+
+  .hero-stat dt {
+    font-size: 12px;
+  }
+}
+
+/* Tilting portrait (TiltedCard.tsx): the card draws its own rounded face,
+   glare and shadow, so the frame around it steps back and stops clipping
+   the tilt. */
+.hero-figure.hero-figure-tilt {
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+}
+
+.hero-figure-tilt .tilted-card {
+  --tc-shadow-color: rgba(0, 0, 0, 0.45);
+}
+
+.hero-figure-tilt .tilted-card__face {
+  background: var(--bg-alt);
+  box-shadow: var(--shadow-media);
+}
+
+.hero-figure-tilt picture {
+  display: block;
+  height: 100%;
+}
+
+/* Animated page background (PageBackground.tsx): fixed behind everything,
+   fading in once loaded. While it shows, the grey section bands turn
+   see-through so it reads through them; cards stay solid. */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  animation: page-bg-in 1.6s var(--ease-out) both;
+}
+
+@keyframes page-bg-in {
+  from { opacity: 0; }
+}
+
+html.has-page-bg .section-alt {
+  background: color-mix(in srgb, var(--bg-alt) 72%, transparent);
+}
+
 /* Compact, centered hero used on the contact page. */
 .hero-compact {
   padding: 64px 0 64px;
@@ -1796,6 +1892,7 @@ html:not(.js) .gh-graph {
 .hero-kicker,
 .hero-lead,
 .hero .actions,
+.hero-stats,
 .facts {
   animation: rise 0.8s var(--ease-out) both;
 }
@@ -1803,6 +1900,7 @@ html:not(.js) .gh-graph {
 .hero-kicker { animation-delay: 0.05s; }
 .hero-lead { animation-delay: 0.3s; }
 .hero .actions { animation-delay: 0.4s; }
+.hero-stats { animation-delay: 0.55s; }
 .facts { animation-delay: 0.7s; }
 
 .mask-in {

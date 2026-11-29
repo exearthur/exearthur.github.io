@@ -53,6 +53,8 @@ export const sections: SectionConfig[] = [
 
 export const enabledSections = sections.filter((section) => section.enabled);
 
+export type BackgroundStyle = 'topography' | 'threads' | 'none';
+
 export const features = {
   /** Fan the project screenshots out behind the hero portrait. */
   heroDeck: true,
@@ -78,6 +80,29 @@ export const features = {
   introStyle: 'terminal' as 'terminal' | 'greetings',
   /** Contact headline: "hello" written out in one cursive stroke. Off shows plain text. */
   helloScript: true,
+  /**
+   * Hero effects (React Bits components). Each waits for the welcome intro
+   * to lift, and each falls back to the plain hero when off.
+   */
+  hero: {
+    /** The name scrambles through terminal glyphs, then resolves letter by letter. */
+    decryptName: true,
+    /** The line above the name cycles through `profile.kickers`. */
+    rotatingKicker: true,
+    /** A row of headline figures (`profile.stats`) that count up. */
+    stats: true,
+    /** The portrait tilts toward the pointer in 3D, with a glare. */
+    tiltPortrait: true,
+    /** The résumé button leans toward the pointer as it comes near. */
+    magnetResume: true,
+  },
+  /**
+   * Animated layer fixed behind the whole page, shifting as you scroll:
+   * 'topography' (contour-line landscape), 'threads' (flowing lines) or
+   * 'none'. Add ?bg=topography, ?bg=threads or ?bg=none to the URL to try
+   * another without rebuilding.
+   */
+  background: 'topography' as BackgroundStyle,
   github: {
     /** Contribution graph. */
     graph: true,
