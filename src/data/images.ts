@@ -22,6 +22,18 @@ export const images = {
     width: 1600,
     height: 660,
   },
+  courseplanner: {
+    src: '/images/project-courseplanner.png',
+    avif: '/images/project-courseplanner.avif',
+    width: 1100,
+    height: 644,
+  },
+  rae: {
+    src: '/images/project-rae.png',
+    avif: '/images/project-rae.avif',
+    width: 1100,
+    height: 644,
+  },
   cinemabook: {
     src: '/images/project-cinemabook.png',
     avif: '/images/project-cinemabook.avif',

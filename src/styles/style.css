@@ -879,9 +879,15 @@ dd {
   padding: 40px 44px 0;
 }
 
+/* Screenshots sit fully inside the tile, inset on all sides, so none of the
+   image is cut off by the tile's bottom edge. */
+.tile-media-shot {
+  padding-bottom: 44px;
+}
+
 .tile-media-shot img {
   width: 100%;
-  border-radius: 12px 12px 0 0;
+  border-radius: 12px;
   box-shadow: var(--shadow-media);
 }
 
@@ -2321,6 +2327,10 @@ html.show-intro .hero * {
 
   .tile-media {
     padding: 32px 22px 0;
+  }
+
+  .tile-media-shot {
+    padding-bottom: 22px;
   }
 
   .bizcard {

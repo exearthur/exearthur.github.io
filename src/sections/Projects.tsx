@@ -112,6 +112,13 @@ function Tile({ project }: { project: TileProject }) {
         <ProjectMeta project={project} />
         <h3 className="tile-title">{project.title}</h3>
         <p className="tile-desc">{project.description}</p>
+        {project.highlights && (
+          <ul className="points">
+            {project.highlights.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        )}
         <Stack items={project.stack} />
       </div>
       <TileMediaView media={project.media} />

@@ -25,14 +25,15 @@ export const schools: School[] = [
 
 export const coursework = [
   'Algorithms',
-  'Computer Networks',
+  'Data Structures',
   'Systems Programming',
   'Software Engineering',
-  'Data Structures',
-  'Data & AI',
+  'Computer Networks',
+  'Databases',
 ];
 
 export const honors: { name: string; terms: string }[] = [
+  { name: 'John Bateman Award, UGA Greek Life', terms: 'November 2026' },
   { name: 'Presidential Scholar', terms: 'Summer 2026' },
   { name: "Dean's List", terms: 'Summer 2025, Spring 2023, Fall 2022' },
 ];

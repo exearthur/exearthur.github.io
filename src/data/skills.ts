@@ -6,11 +6,11 @@ export interface SkillGroup {
 export const skills: SkillGroup[] = [
   {
     label: 'Languages',
-    items: ['Java', 'C / C++', 'Python', 'TypeScript', 'JavaScript', 'HTML', 'CSS'],
+    items: ['Java', 'SQL', 'Python', 'TypeScript', 'JavaScript', 'C / C++', 'HTML', 'CSS'],
   },
   {
     label: 'Frameworks & libraries',
-    items: ['React', 'FastAPI', 'Spring Boot', 'Node.js', 'Tailwind CSS'],
+    items: ['Spring Boot', 'React', 'Next.js', 'Node.js', 'FastAPI', 'Mongoose', 'Tailwind CSS'],
   },
   {
     label: 'Databases',
@@ -18,6 +18,10 @@ export const skills: SkillGroup[] = [
   },
   {
     label: 'Tools & testing',
-    items: ['Git', 'GitHub Actions', 'Vite', 'pytest'],
+    items: ['Docker', 'Maven', 'Git', 'GitHub Actions', 'REST APIs', 'pytest', 'Vitest'],
+  },
+  {
+    label: 'Spoken languages',
+    items: ['English', 'Portuguese (native)', 'Korean (intermediate)'],
   },
 ];
