@@ -1,14 +1,16 @@
 import type { ComponentType } from 'react';
 import { Layout } from '../components/Layout';
 import { Intro } from '../components/ui/Intro';
+import { PageBackground } from '../components/ui/PageBackground';
 import type { SectionProps } from '../components/Section';
 import { enabledSections, NAV_HEIGHT, type SectionId } from '../config/site';
 import { useInView } from '../hooks/useInView';
+import { useUnderNav } from '../hooks/useUnderNav';
 import { ContactCta } from '../sections/ContactCta';
 import { Education } from '../sections/Education';
 import { Experience } from '../sections/Experience';
 import { GitHubActivity } from '../sections/GitHubActivity';
-import { Hero } from '../sections/Hero';
+import { Hero, heroIsDark } from '../sections/Hero';
 import { Projects } from '../sections/Projects';
 import { Skills } from '../sections/Skills';
 
@@ -28,11 +30,14 @@ export function HomePage() {
     rootMargin: `-${NAV_HEIGHT}px 0px 0px 0px`,
     initial: true,
   });
+  // While the nav pill is over the dark hero it switches to its dark style.
+  const [heroRef, heroUnderNav] = useUnderNav<HTMLElement>();
 
   return (
-    <Layout page="home" showAvatar={!portraitInView}>
+    <Layout page="home" showAvatar={!portraitInView} navOnDark={heroIsDark && heroUnderNav}>
       <Intro />
-      <Hero portraitRef={portraitRef} />
+      <PageBackground />
+      <Hero portraitRef={portraitRef} heroRef={heroRef} />
       {enabledSections.map(({ id }, index) => {
         const SectionComponent = sectionComponents[id];
         // Backgrounds alternate white / grey down the page, whatever the order.
