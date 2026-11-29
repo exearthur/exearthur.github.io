@@ -2,6 +2,7 @@ import type { Ref } from 'react';
 import { Picture } from '../components/Picture';
 import CountUp from '../components/ui/CountUp';
 import DecryptedText from '../components/ui/DecryptedText';
+import { HeroBackdrop } from '../components/ui/HeroBackdrop';
 import Magnet from '../components/ui/Magnet';
 import RotatingText from '../components/ui/RotatingText';
 import TiltedCard from '../components/ui/TiltedCard';
@@ -14,12 +15,17 @@ import { cx, external } from '../lib/cx';
 interface HeroProps {
   /** Attached to the portrait so the nav knows when it has scrolled away. */
   portraitRef: Ref<HTMLElement>;
+  /** Attached to the hero so the nav knows when it is over the dark hero. */
+  heroRef?: Ref<HTMLElement>;
 }
+
+/** With a black hole behind it, the hero is dark in both themes. */
+export const heroIsDark = features.heroBackdrop !== 'none';
 
 /** Glyphs the name scrambles through: the terminal intro's character set. */
 const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/{}[]#$%&*+=';
 
-export function Hero({ portraitRef }: HeroProps) {
+export function Hero({ portraitRef, heroRef }: HeroProps) {
   const fx = features.hero;
   // Hold every effect until the welcome intro lifts, so none play unseen.
   const ready = useIntroDone();
@@ -40,7 +46,8 @@ export function Hero({ portraitRef }: HeroProps) {
   );
 
   return (
-    <header className="hero">
+    <header className={cx('hero', heroIsDark && 'hero-dark')} ref={heroRef}>
+      {heroIsDark && <HeroBackdrop />}
       <div className="container hero-inner">
         <div className="hero-copy">
           <p className="hero-kicker">

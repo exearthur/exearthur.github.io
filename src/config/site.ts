@@ -55,6 +55,8 @@ export const enabledSections = sections.filter((section) => section.enabled);
 
 export type BackgroundStyle = 'topography' | 'threads' | 'none';
 
+export type HeroBackdropStyle = 'etched' | 'singularity' | 'none';
+
 export const features = {
   /** Fan the project screenshots out behind the hero portrait. */
   heroDeck: true,
@@ -103,6 +105,15 @@ export const features = {
    * another without rebuilding.
    */
   background: 'topography' as BackgroundStyle,
+  /**
+   * Black hole behind the hero, which turns dark in both themes (the nav
+   * pill follows while it's over it): 'etched' (engraved line-work disk,
+   * blue) or 'singularity' (glowing particle disk). Scrolling the hero away
+   * falls in toward the horizon. 'none' keeps the hero in the page's theme.
+   * Add ?hole=etched, ?hole=singularity or ?hole=none to the URL to compare
+   * (?hole=none still leaves the hero dark when this is set).
+   */
+  heroBackdrop: 'etched' as HeroBackdropStyle,
   github: {
     /** Contribution graph. */
     graph: true,

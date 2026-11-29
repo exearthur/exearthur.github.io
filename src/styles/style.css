@@ -818,6 +818,147 @@ html.has-page-bg .section-alt {
   background: color-mix(in srgb, var(--bg-alt) 72%, transparent);
 }
 
+/* Dark hero (features.heroBackdrop): a black hole behind the hero, dark in
+   both themes. It carries the dark-scheme tokens itself, so everything
+   inside reads as it does in dark mode, and it reaches up behind the nav
+   strip so the top of the page is one dark field. */
+.hero.hero-dark {
+  --bg: #000000;
+  --bg-alt: #161617;
+  --surface: #232325;
+  --text: #f5f5f7;
+  --text-2: #a1a1a6;
+  --hairline: #424245;
+  --fill: rgba(255, 255, 255, 0.1);
+  --link: #2997ff;
+  --focus: rgba(41, 151, 255, 0.7);
+  --shadow-media: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 48px -16px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+  position: relative;
+  isolation: isolate;
+  /* Both axes: the backdrop lags the scroll and must not spill below. */
+  overflow: clip;
+  margin-top: calc(-1 * var(--nav-h));
+  padding: calc(72px + var(--nav-h)) 0 88px;
+  background: #000000;
+  color: var(--text);
+}
+
+.hero-dark > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* The black hole layer (HeroBackdrop.tsx). It fades in once loaded and
+   melts into the hero's black at the bottom edge. */
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+}
+
+.hero-backdrop > * {
+  animation: page-bg-in 1.8s var(--ease-out) both;
+}
+
+/* The backdrop scrolls at about half speed, so the black hole lingers behind
+   the copy as it slides over it, long enough to watch it pull you in. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes backdrop-lag {
+      to { translate: 0 50vh; }
+    }
+
+    .hero-backdrop {
+      animation: backdrop-lag linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+  }
+}
+
+/* Keeps the copy readable over the disk: a soft shade from the left on
+   wider screens, from the bottom (where the copy sits) on phones. */
+.hero-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.35) 42%, transparent 64%);
+}
+
+.etched-accretion,
+.singularity-horizon {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.etched-accretion__fill,
+.singularity-horizon__fill {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.singularity-horizon {
+  background: #010103;
+}
+
+.singularity-horizon__fill.is-interactive {
+  cursor: grab;
+  touch-action: none;
+}
+
+.singularity-horizon__vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, transparent 35%, rgba(0, 0, 0, 0.72) 100%);
+}
+
+/* The particle disk draws centred in its box; shift the box so the hole
+   sits where Etched's does, above the portrait deck and clear of the name. */
+.hero-backdrop .singularity-horizon-hero {
+  position: absolute;
+  inset: -30% -10% 30% 10%;
+  width: auto;
+  height: auto !important;
+}
+
+@media (max-width: 900px) {
+  .hero.hero-dark {
+    padding-top: calc(56px + var(--nav-h));
+  }
+}
+
+@media (max-width: 734px) {
+  .hero.hero-dark {
+    padding: 48px 0 64px;
+  }
+
+  .hero-backdrop::after {
+    background: linear-gradient(to bottom, transparent 22%, rgba(0, 0, 0, 0.55) 48%, rgba(0, 0, 0, 0.35) 100%);
+  }
+
+  .hero-backdrop .singularity-horizon-hero {
+    inset: -28% -40% 28% -40%;
+  }
+}
+
+/* Nav pill over the dark hero: dark-scheme colours in both themes. */
+.nav-on-dark {
+  --nav-bg: rgba(0, 0, 0, 0.55);
+  --text: #f5f5f7;
+  --text-2: #a1a1a6;
+  --link: #2997ff;
+}
+
 /* Compact, centered hero used on the contact page. */
 .hero-compact {
   padding: 64px 0 64px;

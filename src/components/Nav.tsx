@@ -14,6 +14,8 @@ interface NavProps {
   page: PageId;
   /** Swap the brand glyph for the small portrait avatar. */
   showAvatar: boolean;
+  /** Over a dark area (the dark hero): dark water and light labels in both themes. */
+  onDark?: boolean;
 }
 
 /** The name and its glyph/avatar slot, as the pill's first item. */
@@ -67,7 +69,7 @@ const noSections: string[] = [];
  * section you're reading, on Contact on the contact page. Only at the
  * closing call to action, past every section, is nothing selected.
  */
-export function Nav({ page, showAvatar }: NavProps) {
+export function Nav({ page, showAvatar, onDark = false }: NavProps) {
   const onHome = page === 'home';
   const activeSection = useActiveSection(onHome ? sectionIds : noSections);
   const pastHero = useScrolled(320);
@@ -79,12 +81,12 @@ export function Nav({ page, showAvatar }: NavProps) {
   else if (!pastHero) active = BRAND;
 
   return (
-    <div className={cx('nav', showAvatar && 'has-avatar')}>
+    <div className={cx('nav', showAvatar && 'has-avatar', onDark && 'nav-on-dark')}>
       <LiquidNavbar
         className="nav-pill"
         items={onHome ? homeItems : contactItems}
         active={active}
-        tone={dark ? 'dark' : 'light'}
+        tone={dark || onDark ? 'dark' : 'light'}
         ariaLabel="Primary"
       />
     </div>
