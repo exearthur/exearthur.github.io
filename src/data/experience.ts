@@ -19,9 +19,9 @@ export const experience: Experience[] = [
     title: 'Tech Consulting Intern',
     subtitle: { text: 'IRC Consulting', href: 'https://ircconsultingkorea.com/' },
     points: [
-      'Built a Python tool using the OpenAI API to automate business card contact entry from trade show leads, eliminating manual data entry and improving intake accuracy.',
-      "Diagnosed and restored a broken WordPress site, integrating Google Analytics 4 to enable traffic and engagement tracking for the firm's web presence.",
-      'Supported market entry strategy for technology companies entering the U.S. and Korean markets, conducting industry research and engaging clients at international trade shows on behalf of the Georgia Department of Economic Development.',
+      'Engaged prospective clients at international trade shows on behalf of the Georgia Department of Economic Development, and researched U.S. and Korean market entry for technology companies.',
+      'Diagnosed and restored a broken WordPress site for the firm, integrating Google Analytics 4 to add traffic and engagement tracking.',
+      'Built a Python tool using the OpenAI API to extract contact details from business cards, automating client intake from trade‑show leads.',
     ],
   },
   {
@@ -42,6 +42,6 @@ export const experience: Experience[] = [
     title: 'Multicultural Greek Council',
     subtitle: { text: 'Vice President of Public Relations' },
     summary:
-      "Maintain the council's website and run its social channels, growing Instagram reach to more than 100,000 monthly viewers.",
+      "Maintain the council's website and run its social channels, growing Instagram reach to more than 100,000 monthly viewers. Received UGA Greek Life's John Bateman Award in November 2026.",
   },
 ];

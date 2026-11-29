@@ -33,6 +33,8 @@ export type TileMedia =
 /** Half-width tile: short description above a piece of media. */
 export interface TileProject extends ProjectBase {
   layout: 'tile';
+  /** Optional bulleted details under the description. */
+  highlights?: string[];
   media: TileMedia;
 }
 
@@ -67,11 +69,11 @@ export const projects: Project[] = [
       },
       {
         title: 'Searches you can share',
-        body: 'The React 19 and TypeScript client uses TanStack Query for data and keeps filters in the URL, so any search is shareable and browser history works as expected.',
+        body: 'The React 19 and TypeScript client uses TanStack Query to auto‑refresh boards, finds your nearest airport from geolocation, and keeps filters in the URL, so any search is shareable and browser history works as expected.',
       },
       {
         title: 'Tested on every push',
-        body: 'pytest covers the API and Vitest covers the client. GitHub Actions runs both suites on every push and pull request.',
+        body: 'More than 120 tests: pytest covers the API and Vitest covers the client. GitHub Actions runs both suites on every push and pull request.',
       },
     ],
     stack: [
@@ -87,6 +89,43 @@ export const projects: Project[] = [
       'Vercel',
       'Render',
     ],
+  },
+  {
+    layout: 'tile',
+    title: 'UGA Course Planner',
+    date: 'November 2026',
+    description:
+      'A course‑planning web app where students search the UGA catalog, plan term schedules, and review courses. Built on Java and Spring Boot with plain JDBC over a 10‑table MySQL schema.',
+    highlights: [
+      'A Python pipeline converts 14,473 courses from the UGA Bulletin into SQL seed data, parsing free‑text prerequisites into 17,919 structured requirement rows.',
+      'Business rules live in SQL: self‑joins flag schedule conflicts and NOT EXISTS subqueries catch unmet prerequisites, alongside seat‑capacity and duplicate‑course checks.',
+      'Profiled slow queries with EXPLAIN ANALYZE and added targeted indexes, making course‑number search 8x faster and cutting the reviews feed from 15.7 ms to 0.30 ms.',
+    ],
+    stack: ['Java', 'Spring Boot', 'JDBC', 'MySQL', 'SQL', 'Python'],
+    media: {
+      kind: 'screenshot',
+      image: images.courseplanner,
+      alt: 'UGA Course Planner schedule for Spring 2027 flagging a time conflict between CSCI 2720 and MATH 3300 and a missing prerequisite for CSCI 4370',
+    },
+  },
+  {
+    layout: 'tile',
+    title: 'RAE – Sustainable Trip Planner',
+    date: 'October - November 2026',
+    note: 'Led a team of three',
+    description:
+      'A full‑stack trip planner that compares walking, biking, transit, and driving by time, cost, and CO₂, drawing on seven third‑party APIs.',
+    highlights: [
+      'Built authentication with bcrypt password hashing, signed JWT sessions in httpOnly cookies, and route‑protection middleware.',
+      'Built the MongoDB data layer, with per‑user storage and input validation that returns clear errors.',
+      'Built the impact dashboard that shows the time, cost, and CO₂ of each trip.',
+    ],
+    stack: ['Next.js', 'TypeScript', 'MongoDB', 'Mongoose', 'JWT', 'bcrypt'],
+    media: {
+      kind: 'screenshot',
+      image: images.rae,
+      alt: 'RAE My impact dashboard with CO₂ saved, green trips, miles without a car, a weekly emissions chart, and a breakdown of trips by mode',
+    },
   },
   {
     layout: 'tile',
